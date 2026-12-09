@@ -1,1 +1,789 @@
-<h2>hello world</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hex Cup</title>
+
+    <script>
+        var baseUIUrl  = 'https://hex.integration.golly456.life';
+        var baseApiUrl = 'https://cloud.hex.golly456.life';
+        var mapsApiUrl = 'https://maps.golly456.life';
+    </script>
+
+    <!--
+    CSS styles
+    -->
+    <link href="https://hex.integration.golly456.life/theme/css/slate.css"  rel="stylesheet" type="text/css">
+    <link href="https://hex.integration.golly456.life/theme/css/custom.css" rel="stylesheet" type="text/css">
+
+    <link rel="icon" type="image/png" href="https://hex.integration.golly456.life/theme/img/hex-favicon.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="https://hex.integration.golly456.life/theme/img/hexcup.svg">
+
+    <!--
+        Versions:
+        gollyx-hex-pelican: 812.2
+    -->
+
+  <link href="https://hex.integration.golly456.life/theme/css/flipdown.min.css"  rel="stylesheet" type="text/css">
+  <!-- re-include custom.css to override some flipdown.css settings -->
+  <link href="https://hex.integration.golly456.life/theme/css/custom.css"  rel="stylesheet" type="text/css">
+    <link href="https://hex.integration.golly456.life/theme/css/gollyx.css" rel="stylesheet" type="text/css">
+
+</head>
+<body id="index">
+
+<!-- Navigation -->
+<div id="navbar-div-top-level" class="navbar navbar-expand-lg sticky-top navbar-dark site-nav">
+
+  <div id="navbar-div-container" class="container">
+
+    <a href="https://hex.integration.golly456.life/" class="navbar-brand">
+      <img class="navbar-brand-logo" src="https://hex.integration.golly456.life/theme/img/hexcup.svg" alt="" width="28" height="28">
+      <span class="navbar-brand-text">Hex Cup</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- this is the non-brand portion of the nav bar -->
+    <div class="collapse navbar-collapse" id="navbarResponsive">
+
+      <!-- begin list of navbar buttons -->
+      <ul class="navbar-nav ml-auto">
+
+        <!--
+        pages order:
+        - home
+        - season*
+        - postseason*
+        - league
+        - maps
+        -->
+
+        <!-- seasons -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" id="themes">
+              Season <span class="caret"></span>
+          </a>
+          <div id="navbar-season-dropdown-menu" class="dropdown-menu" aria-labelledby="themes">
+            <!--
+            <a class="dropdown-item" href="https://hex.integration.golly456.life/season.html">Season 1</a>
+            -->
+          </div>
+        </li>
+
+        <!-- postseasons -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" id="themes">
+              Postseason <span class="caret"></span>
+          </a>
+          <div id="navbar-postseason-dropdown-menu" class="dropdown-menu" aria-labelledby="themes">
+            <!--
+            <a class="dropdown-item" href="https://hex.integration.golly456.life/postseason.html">Season 1</a>
+            -->
+          </div>
+        </li>
+
+        <!-- league -->
+        <li class="nav-item">
+          <a class="nav-link" href="https://hex.integration.golly456.life/league.html">Standings</a>
+        </li>
+
+        <!-- explore -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" id="themes">
+              Teams<span class="caret"></span>
+          </a>
+          <!-- dropdown right will right-align with parent element (expand to left) -->
+          <div id="navbar-explore-dropdown-menu" class="dropdown-menu dropdown-menu-right" aria-labelledby="themes">
+            <div class="row teams-menu">
+              <ul class="list-unstyled col-md-6">
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Aberdeen_Neverminds">Aberdeen Neverminds</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Bellevue_Motorcycle_Club">Bellevue Motorcycle Club</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Bellingham_Moisters">Bellingham Moisters</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Belltown_Berthas">Belltown Berthas</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Burns_Ointments">Burns Ointments</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Cannon_Beach_Cannonballs">Cannon Beach Cannonballs</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Concrete_Mixers">Concrete Mixers</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Crescent_City_Redwoods">Crescent City Redwoods</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Drain_Plumbers">Drain Plumbers</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Eugene_Geodesics">Eugene Geodesics</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Everett_Ferry_Pirates">Everett Ferry Pirates</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Forks_Definitely_Not_Vampires">Forks Definitely Not Vampires</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/George_Washington_Frogskins">George Washington Frogskins</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Hood_River_Windsurfers">Hood River Windsurfers</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Humboldt_Blaze">Humboldt Blaze</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Index_Fingers">Index Fingers</a></li>
+              </ul>
+              <ul class="list-unstyled col-md-6">
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Leavenworth_Prisoners">Leavenworth Prisoners</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Olympia_Oysters">Olympia Oysters</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Pendleton_Buckaroos">Pendleton Buckaroos</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Port_Townsend_Werewolves">Port Townsend Werewolves</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Poulsbo_Lutefisk">Poulsbo Lutefisk</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Rainier_Tallboys">Rainier Tallboys</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Redmond_Blue_Screens">Redmond Blue Screens</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Rufus_Rumblers">Rufus Rumblers</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Shasta_Sodas">Shasta Sodas</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Shelton_Sawyers">Shelton Sawyers</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Shoreline_Mafia">Shoreline Mafia</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Snohomish_Slugs">Snohomish Slugs</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Tacoma_Aroma">Tacoma Aroma</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Weed_Dealers">Weed Dealers</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Yakima_Hop_Pickers">Yakima Hop Pickers</a></li>
+                <li><a class="dropdown-item" href="https://wiki.golly.life/wiki/Yreka_Bakery">Yreka Bakery</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <!-- maps -->
+        <li class="nav-item">
+          <a class="nav-link" href="https://hex.integration.golly456.life/maps.html">Maps</a>
+        </li>
+
+        <!-- simulator -->
+        <li class="nav-item">
+            <a class="nav-link" href="https://hex.integration.golly456.life/simulator/index.html">Simulator</a>
+        </li>
+
+        <!-- about -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" id="themes">
+              About<span class="caret"></span>
+          </a>
+          <div id="navbar-about-dropdown-menu" class="dropdown-menu dropdown-menu-right" aria-labelledby="themes">
+            <a class="dropdown-item" href="https://golly.life">All Golly Cups</a>
+            <a class="dropdown-item" href="https://wiki.golly.life">Golly.Life Wiki</a>
+            <a class="dropdown-item" href="https://wiki.golly.life/wiki/Hex_Cup">About the Hex Cup</a>
+            <a class="dropdown-item" href="https://wiki.golly.life/wiki/Hex_Cup/Rules">Hex Cup Rules</a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</div>
+<main class="page">
+
+<template id="minilife-template">
+<!-- minilife include template -->
+<div class="row justify-content-lg-center">
+  <div class="col-md-4">
+    <div>
+      <h3 class="minilife-title">minilife</h3>
+    </div>
+    <div>
+      <button type="button" id="buttonRun"   class="btn btn-sm btn-success">Run</button>
+      <button type="button" id="buttonStep"  class="btn btn-sm btn-ghost">Step</button>
+      <button type="button" id="buttonClear" class="btn btn-sm btn-ghost">Clear</button>
+    </div>
+    <div class="minilife-stats">
+      <span>Generation <b id="generation"></b></span>
+      <span>Live cells <b id="livecells"></b></span>
+    </div>
+  </div>
+</div>
+
+<div class="row justify-content-lg-center">
+  <div class="col-md-4">
+    <noscript>You must enable Javascript to play minilife.</noscript>
+    <canvas id="canvas" width="400" height="400"></canvas>
+  </div>
+</div>
+
+<!-- 
+minilife requires javascript,
+add this to pelican pages:
+
+<script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/json-sans-eval.js"></script>
+<script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/minilife.js"></script>
+--></template>
+
+<template id="finished-game-template">
+        <!-- finished game template -->
+        <div class="card game-card finished-game-card">
+          <div class="card-body game-card-body finished-game-card-body">
+            <div class="game-card-team game-card-team1 finished-game-card-team1">
+              <span class="team-swatch team1color"></span>
+              <span class="game-card-team-name"><span class="team1color team1name">Team 1</span> <span class="game-card-record team1record"></span></span>
+              <span class="game-card-score livecells1">0</span>
+            </div>
+            <div class="game-card-team game-card-team2 finished-game-card-team2">
+              <span class="team-swatch team2color"></span>
+              <span class="game-card-team-name"><span class="team2color team2name">Team 2</span> <span class="game-card-record team2record"></span></span>
+              <span class="game-card-score livecells2">0</span>
+            </div>
+            <div class="game-card-meta">
+              <span class="game-card-map finished-game-card-map"><span class="game-card-label">Map</span> <span class="map-name">Map Name</span></span>
+              <span class="game-card-gens"><span class="generations-number"></span> generations</span>
+            </div>
+            <div class="game-card-actions finished-game-card-simulate">
+              <a href="#" role="button" class="simulate btn btn-sm btn-sim">View Simulation</a>
+            </div>
+          </div>
+        </div></template>
+
+<template id="finished-postgame-template">
+        <!-- postseason finished game template -->
+        <div class="card game-card finished-game-card postseason-game-card">
+          <div class="card-body game-card-body finished-game-card-body">
+            <div class="game-card-description postseason-game-card-description"><span class="postseason-game-description"></span></div>
+            <div class="game-card-team game-card-team1 finished-game-card-team1">
+              <span class="team-swatch team1color"></span>
+              <span class="game-card-team-name"><span class="team1color team1name">Team 1</span> <span class="game-card-record team1seriesrecord"></span></span>
+              <span class="game-card-score livecells1">0</span>
+            </div>
+            <div class="game-card-team game-card-team2 finished-game-card-team2">
+              <span class="team-swatch team2color"></span>
+              <span class="game-card-team-name"><span class="team2color team2name">Team 2</span> <span class="game-card-record team2seriesrecord"></span></span>
+              <span class="game-card-score livecells2">0</span>
+            </div>
+            <div class="game-card-meta">
+              <span class="game-card-map finished-game-card-map"><span class="game-card-label">Map</span> <span class="map-name">Map Name</span></span>
+              <span class="game-card-gens"><span class="generations-number"></span> generations</span>
+            </div>
+            <div class="game-card-actions finished-game-card-simulate">
+              <a href="#" role="button" class="simulate btn btn-sm btn-sim">View Simulation</a>
+            </div>
+          </div>
+        </div></template>
+
+<template id="inprogress-game-template">
+        <!-- in progress game template -->
+        <div class="card game-card inprogress-game-card">
+          <div class="card-body game-card-body inprogress-game-card-body">
+            <div class="game-card-team game-card-team1 inprogress-game-card-team1">
+              <span class="team-swatch team1color"></span>
+              <span class="game-card-team-name"><span class="team1color team1name">Team 1</span> <span class="game-card-record team1record"></span></span>
+            </div>
+            <div class="game-card-team game-card-team2 inprogress-game-card-team2">
+              <span class="team-swatch team2color"></span>
+              <span class="game-card-team-name"><span class="team2color team2name">Team 2</span> <span class="game-card-record team2record"></span></span>
+            </div>
+            <div class="game-card-meta">
+              <span class="game-card-map inprogress-game-card-map"><span class="game-card-label">Map</span> <span class="map-name">Map Name</span></span>
+            </div>
+            <div class="game-card-actions inprogress-game-card-simulate">
+              <a href="#" role="button" class="simulate btn btn-sm btn-sim">View Simulation</a>
+            </div>
+          </div>
+        </div></template>
+
+<template id="inprogress-postgame-template">
+        <!-- postseason in progress template -->
+        <div class="card game-card inprogress-game-card postseason-game-card">
+          <div class="card-body game-card-body inprogress-game-card-body postseason-game-card-body">
+            <div class="game-card-description postseason-game-card-description"><span class="postseason-game-description"></span></div>
+            <div class="game-card-team game-card-team1 inprogress-game-card-team1">
+              <span class="team-swatch team1color"></span>
+              <span class="game-card-team-name"><span class="team1color team1name">Team 1</span> <span class="game-card-record team1seed"></span></span>
+            </div>
+            <div class="game-card-team game-card-team2 inprogress-game-card-team2">
+              <span class="team-swatch team2color"></span>
+              <span class="game-card-team-name"><span class="team2color team2name">Team 2</span> <span class="game-card-record team2seed"></span></span>
+            </div>
+            <div class="game-card-meta">
+              <span class="game-card-map inprogress-game-card-map"><span class="game-card-label">Map</span> <span class="map-name">Map Name</span></span>
+            </div>
+            <div class="game-card-actions inprogress-game-card-simulate">
+              <a href="#" role="button" class="simulate btn btn-sm btn-sim">View Simulation</a>
+            </div>
+          </div>
+        </div></template>
+
+<template id="scheduled-game-template">
+        <!-- scheduled game template -->
+        <div class="card game-card scheduled-game-card">
+          <div class="card-body game-card-body scheduled-game-card-body">
+            <div class="game-card-team game-card-team1 scheduled-game-card-team1">
+              <span class="team-swatch team1color"></span>
+              <span class="game-card-team-name"><span class="team1color team1name">Team 1</span> <span class="game-card-record team1record"></span></span>
+            </div>
+            <div class="game-card-team game-card-team2 scheduled-game-card-team2">
+              <span class="team-swatch team2color"></span>
+              <span class="game-card-team-name"><span class="team2color team2name">Team 2</span> <span class="game-card-record team2record"></span></span>
+            </div>
+            <div class="game-card-meta">
+              <span class="game-card-map scheduled-game-card-map"><span class="game-card-label">Map</span> <span class="map-name">Map Name</span></span>
+            </div>
+          </div>
+        </div></template>
+
+<template id="scheduled-postgame-template">
+        <!-- postseason scheduled game -->
+        <div class="card game-card scheduled-game-card postseason-game-card">
+          <div class="card-body game-card-body scheduled-game-card-body postseason-game-card-body">
+            <div class="game-card-description postseason-game-card-description"><span class="postseason-game-description"></span></div>
+            <div class="game-card-team game-card-team1 scheduled-game-card-team1">
+              <span class="team-swatch team1color"></span>
+              <span class="game-card-team-name"><span class="team1color team1name">Team 1</span> <span class="game-card-record team1seed"></span></span>
+            </div>
+            <div class="game-card-team game-card-team2 scheduled-game-card-team2">
+              <span class="team-swatch team2color"></span>
+              <span class="game-card-team-name"><span class="team2color team2name">Team 2</span> <span class="game-card-record team2seed"></span></span>
+            </div>
+            <div class="game-card-meta">
+              <span class="game-card-map scheduled-game-card-map"><span class="game-card-label">Map</span> <span class="map-name">Map Name</span></span>
+            </div>
+          </div>
+        </div></template>
+
+<div class="container invisible" id="container-loading">
+
+  <div class="row text-center notify-header invisible loading-message" id="season-loading-message">
+    <div class="col-lg-12">
+      <h4 class="text-success">The site is currently loading...</h4>
+    </div>
+  </div>
+
+</div>
+
+
+<div class="container invisible" id="container-mode0009">
+
+    <div class="row text-center landing-header justify-content-sm-center">
+      <div class="col-lg-12">
+        <h2>Season <span id="landing-header-season-number">_</span> will begin soon!</h2>
+      </div>
+    </div>
+
+    <div class="row justify-content-sm-center flipdown-clock">
+      <div id="flipdown" class="flipdown"></div>
+    </div>
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <p>The next season will begin soon. In the meantime, here is a Game of Life simulator. Click to turn cells on and off!</p>
+      </div>
+    </div>
+
+    <div class="minilife" id="minilife-player">
+    </div>
+
+</div>
+
+
+
+<div class="container invisible" id="container-mode1019">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <h2>Season <span id="landing-header-season-number">_</span><span style="display: none;" id="landing-header-day"> Day <span id="landing-header-day-number">_</span></span>: Current Games</h2>
+      </div>
+    </div>
+    <div class="row text-center notify-header invisible loading-message" id="mode1019-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center ongoing-container lds-ongoing-container d-flex align-items-stretch">
+      <div class="col-lg-5 col-md-6 league-container" id="league-1-container">
+        <h4 class="text-center league-container-header" id="league-1-header"><span id="league-1-name"></span></h4>
+      </div>
+
+      <div class="col-lg-5 col-md-6 league-container" id="league-2-container">
+        <h4 class="text-center league-container-header" id="league-2-header"><span id="league-2-name"></span></h4>
+      </div>
+    </div>
+
+</div>
+
+
+
+<div class="container invisible" id="container-mode11">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <h2>Season <span id="landing-header-season-number">_</span>: Night Watch</h2>
+        <h4>Day 13 starts soon</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-sm-center flipdown-clock">
+      <div id="flipdown" class="flipdown"></div>
+    </div>
+
+    <div class="row text-center notify-header invisible loading-message" id="mode11-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center waiting-container d-flex align-items-stretch">
+      <div class="col-lg-5 col-md-6 league-container" id="league-1-container">
+        <h4 class="text-center league-container-header" id="league-1-header"><span id="league-1-name"></span></h4>
+      </div>
+
+      <div class="col-lg-5 col-md-6 league-container" id="league-2-container">
+        <h4 class="text-center league-container-header" id="league-2-header"><span id="league-2-name"></span></h4>
+      </div>
+    </div>
+
+</div>
+
+
+
+<div class="container container-mode2029 invisible" id="container-mode20">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <h2>Season <span id="landing-header-season-number">_</span>: Wild Card Round</h2>
+        <h4>Single game</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-sm-center flipdown-clock">
+      <div id="flipdown" class="flipdown"></div>
+    </div>
+
+    <div class="row text-center notify-header invisible loading-message" id="mode20-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center waiting-container d-flex align-items-stretch" id="lds-waiting-container">
+      <div class="col-lg-5 col-md-6 league-container" id="league-1-container">
+        <h4 class="text-center league-container-header" id="league-1-header"><span id="league-1-name"></span></h4>
+      </div>
+
+      <div class="col-lg-5 col-md-6 league-container" id="league-2-container">
+        <h4 class="text-center league-container-header" id="league-2-header"><span id="league-2-name"></span></h4>
+      </div>
+    </div>
+
+    <div class="postseason-bracket">
+    </div>
+
+</div>
+
+
+
+
+<div class="container container-mode2029 invisible" id="container-mode21">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <h2>Season <span id="landing-header-season-number">_</span>: League Division Series</h2>
+        <h4>This best of 5 series will begin soon!</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-sm-center flipdown-clock">
+      <div id="flipdown" class="flipdown"></div>
+    </div>
+
+    <div class="row text-center notify-header invisible loading-message" id="mode21-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center waiting-container d-flex align-items-stretch" id="lcs-waiting-container">
+      <div class="col-lg-5 col-md-6 league-container" id="league-1-container">
+        <h4 class="text-center league-container-header" id="league-1-header"><span id="league-1-name"></span></h4>
+      </div>
+
+      <div class="col-lg-5 col-md-6 league-container" id="league-2-container">
+        <h4 class="text-center league-container-header" id="league-2-header"><span id="league-2-name"></span></h4>
+      </div>
+    </div>
+
+    <div class="postseason-bracket">
+    </div>
+
+</div>
+
+
+
+<div class="container container-mode2029 invisible" id="container-mode22">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <h2>Season <span id="landing-header-season-number">_</span>: League Championship Series</h2>
+        <h4>This best of 7 series will begin soon!</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-sm-center flipdown-clock">
+      <div id="flipdown" class="flipdown"></div>
+    </div>
+
+    <div class="row text-center notify-header invisible loading-message" id="mode22-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center waiting-container d-flex align-items-stretch" id="lcs-waiting-container">
+      <div class="col-lg-5 col-md-6 league-container" id="league-1-container">
+        <h4 class="text-center league-container-header" id="league-1-header"><span id="league-1-name"></span></h4>
+      </div>
+
+      <div class="col-lg-5 col-md-6 league-container" id="league-2-container">
+        <h4 class="text-center league-container-header" id="league-2-header"><span id="league-2-name"></span></h4>
+      </div>
+    </div>
+
+    <div class="postseason-bracket">
+    </div>
+
+</div>
+
+
+
+<div class="container container-mode2029 invisible" id="container-mode23">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+          <h2>Season <span id="landing-header-season-number">_</span>: Hex Cup</h2>
+        <h4>This best of 7 series will begin soon!</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-sm-center flipdown-clock">
+      <div id="flipdown" class="flipdown"></div>
+    </div>
+
+    <div class="row text-center notify-header invisible loading-message" id="mode23-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center waiting-container" id="xcs-waiting-container">
+      <div class="col-lg-4 league-container" id="xcs-league-waiting-container">
+      </div>
+    </div>
+
+    <div class="postseason-bracket">
+    </div>
+
+</div>
+
+
+
+<div class="container container-mode3039 invisible" id="container-mode30">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <h2>Season <span id="landing-header-season-number">_</span>: Wild Card Round</h2>
+        <h4>Single game</h4>
+      </div>
+    </div>
+
+    <div class="row text-center notify-header invisible loading-message" id="mode30-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center ongoing-container lds-ongoing-container">
+      <div class="col-lg-5 col-md-6 league-container" id="league-1-container">
+        <h4 class="text-center league-container-header" id="league-1-header"><span id="league-1-name"></span></h4>
+      </div>
+
+      <div class="col-lg-5 col-md-6 league-container" id="league-2-container">
+        <h4 class="text-center league-container-header" id="league-2-header"><span id="league-2-name"></span></h4>
+      </div>
+    </div>
+
+    <div class="postseason-bracket">
+    </div>
+
+</div>
+
+
+
+<div class="container container-mode3039 invisible" id="container-mode31">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <h2>Season <span id="landing-header-season-number">_</span>: League Division Series</h2>
+        <h4>Best of 5</h4>
+      </div>
+    </div>
+
+    <div class="row text-center notify-header invisible loading-message" id="mode31-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center ongoing-container d-flex align-items-stretch" id="lcs-ongoing-container">
+      <div class="col-lg-5 col-md-6 league-container" id="league-1-container">
+        <h4 class="text-center league-container-header" id="league-1-header"><span id="league-1-name"></span></h4>
+      </div>
+
+      <div class="col-lg-5 col-md-6 league-container" id="league-2-container">
+        <h4 class="text-center league-container-header" id="league-2-header"><span id="league-2-name"></span></h4>
+      </div>
+    </div>
+
+    <div class="postseason-bracket">
+    </div>
+
+</div>
+
+
+
+<div class="container container-mode3039 invisible" id="container-mode32">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <h2>Season <span id="landing-header-season-number">_</span>: League Championship Series</h2>
+        <h4>Best of 7</h4>
+      </div>
+    </div>
+
+    <div class="row text-center notify-header invisible loading-message" id="mode32-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center ongoing-container d-flex align-items-stretch" id="lcs-ongoing-container">
+      <div class="col-lg-5 col-md-6 league-container" id="league-1-container">
+        <h4 class="text-center league-container-header" id="league-1-header"><span id="league-1-name"></span></h4>
+      </div>
+
+      <div class="col-lg-5 col-md-6 league-container" id="league-2-container">
+        <h4 class="text-center league-container-header" id="league-2-header"><span id="league-2-name"></span></h4>
+      </div>
+    </div>
+
+    <div class="postseason-bracket">
+    </div>
+
+</div>
+
+
+
+<div class="container container-mode3039 invisible" id="container-mode33">
+
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+          <h2>Season <span id="landing-header-season-number">_</span>: Hex Cup</h2>
+        <h4>Best of 7</h4>
+      </div>
+    </div>
+
+    <div class="row text-center notify-header invisible loading-message" id="mode33-loading-message">
+      <div class="col-lg-12">
+        <h4 class="text-success">The site is currently loading...</h4>
+      </div>
+    </div>
+
+    <div class="row justify-content-center ongoing-container" id="xcs-ongoing-container">
+      <div class="col-lg-4 league-container" id="xcs-league-ongoing-container">
+      </div>
+    </div>
+
+    <div class="postseason-bracket">
+    </div>
+
+</div>
+
+
+<div class="container invisible" id="container-mode40plus">
+
+  <h2 class="text-center landing-header">Season <span id="landing-header-season-number">_</span> has ended.</h2>
+
+  <div class="row text-center notify-header invisible loading-message" id="mode32-loading-message">
+    <div class="col-lg-12">
+      <h4 class="text-success">The site is currently loading...</h4>
+    </div>
+  </div>
+
+  <div class="icon-container text-center" id="champion-icon-container"></div>
+
+  <h3 class="text-center invisible champion-header" id="champion-name-header">Your Hex Cup Champions are: The <span id="champion-team">Winners</span>!</h3>
+
+  <div class="row text-center landing-header">
+    <div class="col-lg-12">
+      <p>The next season will begin soon. In the meantime, here is a Game of Life simulator. Click to turn cells on and off!</p>
+    </div>
+  </div>
+
+  <div class="vspace40">
+  </div>
+
+  <div class="minilife" id="minilife-player">
+  </div>
+
+</div>
+
+
+<div class="container invisible" id="container-error">
+
+    <div class="row text-center notify-header">
+      <div class="col-lg-12">
+        <h2 class="text-danger">The site has experienced a technical glitch.</h2>
+      </div>
+    </div>
+
+    <div class="row text-center notify-body">
+      <div class="col-lg-12">
+        <p>
+        Ninjas have been dispatched to track down those responsible for the downtime
+        and bring them back to Hellmouth Community College to fix the site.
+        </p>
+      </div>
+    </div>
+
+</div>
+
+<noscript>
+  <div class="container" id="container-noscript">
+    <div class="row text-center landing-header">
+      <div class="col-lg-12">
+        <h2 class="text-danger">You must have Javascript enabled to view this site.</h2>
+      </div>
+    </div>
+  </div>
+</noscript>
+
+</main>
+
+<script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/geturl.js"></script>
+<script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/tables.js"></script>
+<script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/navbar.js"></script>
+<script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/jquery.min.js"></script>
+<script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/jquery-svg.js"></script>
+  <script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/json-sans-eval.js"></script>
+  <script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/minilife_core.js"></script>
+  <script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/flipdown.min.js"></script>
+  <script type="text/javascript" src="https://hex.integration.golly456.life/theme/js/bracket.js"></script>
+  <script type="text/javascript" src="index.js"></script>
+
+<footer id="contentinfo" class="site-footer">
+    <div class="site-footer-inner">
+      <a class="site-footer-cups" href="https://golly.life">All Golly cups at golly.life</a>
+      <p>Golly is a product of the Metablaseball Research Laboratory at Hellmouth Community College</p>
+      <p>Golly.Life Chief Architect: <a href="https://github.com/ch4zm">Ch4zm of Hellmouth</a></p>
+      <p>Golly Commissioner: Rubrix Helicopter</p>
+      <p>Licensed under the <a rel="license" href="https://mit-license.org/">MIT License</a> - <a href="https://github.com/golly-splorts/gollyx-hex-pelican/blob/main/ATTRIBUTION">Attribution</a></p>
+    </div>
+
+<!-- Default Statcounter code for Golly https://golly.life -->
+<script type="text/javascript">
+var sc_project=12429156;
+var sc_invisible=1;
+var sc_security="5f5d6061";
+var sc_https=1;
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="Web Analytics Made Easy -
+StatCounter" href="https://statcounter.com/" target="_blank"><img
+class="statcounter" src="https://c.statcounter.com/12429156/0/5f5d6061/1/"
+alt="Web Analytics Made Easy - StatCounter"></a></div></noscript>
+<!-- End of Statcounter Code --></footer>
+</body>
+</html>
